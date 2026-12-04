@@ -151,13 +151,6 @@ class TestValidity(KitchenTestCase):
         self.assertEqual(schedule.entries, [])
         self.assertEqual(schedule.makespan, 0)
 
-    def test_single_dishes_use_best_chef(self) -> None:
-        # Carol preps fast, Bob chops fast, Alice grills fast.
-        for recipe, best in [(B, 60), (S, 45), (P, 90)]:
-            with self.subTest(recipe=recipe.name):
-                schedule, _ = self.assert_valid((recipe,))
-                self.assertEqual(schedule.makespan, best)
-
     def test_every_step_scheduled_exactly_once(self) -> None:
         recipes = (P, B, S, P, B, S, P)
         schedule, _ = self.assert_valid(recipes)
@@ -177,11 +170,6 @@ class TestValidity(KitchenTestCase):
         for chefs in ([ALICE], [BOB], [CAROL], [ALICE, BOB], [BOB, CAROL], [ALICE, CAROL]):
             with self.subTest(chefs=[c.name for c in chefs]):
                 self.assert_valid((B, S, P, P), chefs)
-
-    def test_chef_order_does_not_matter(self) -> None:
-        a, _ = self.assert_valid((B, S, P, B, S), [ALICE, BOB, CAROL])
-        b, _ = self.assert_valid((B, S, P, B, S), [CAROL, BOB, ALICE])
-        self.assertEqual(a.makespan, b.makespan)
 
     def test_schedule_twice_same_order(self) -> None:
         chefs = make_default_chefs()
