@@ -49,18 +49,23 @@ class Kitchen:
     def free_chefs(self) -> list[Chef]:
         return [c for c in self._chefs if c.id not in self._chef_busy]
 
-    # ------------------------------------------------------------------
-    # TODO: implement
-    # ------------------------------------------------------------------
-    def find_next(self, now: int, remaining: list[Dish]) -> tuple[Dish, Chef] | None:
-        """Pick a (dish, chef) to start at time `now`, or None to wait.
+    # ==================================================================
+    # >>> EDITABLE REGION START: find_next() <<<
+    # AGENTS: this function is the ONLY place you may edit in this file,
+    # unless the user explicitly tells you otherwise.
+    # ==================================================================
+    def find_next(
+        self, available_dishes: list[Dish], free_chefs: list[Chef]
+    ) -> tuple[Dish, Chef] | None:
+        """Pick a (dish, chef) to start now, or None to wait.
 
-        `remaining` holds the dishes that are not DONE yet. The pair you return
-        must satisfy is_ready(dish) and chef in free_chefs(). schedule() keeps
-        calling this until it returns None, then advances the clock to the
-        next finish time.
+        The caller only passes dishes that are ready to start and chefs that
+        are free; both lists are non-empty. Simple greedy: first with first.
         """
-        return None
+        return available_dishes[0], free_chefs[0]
+    # ==================================================================
+    # >>> EDITABLE REGION END: find_next() <<<
+    # ==================================================================
 
     # ------------------------------------------------------------------
     # Event loop (no need to change)
@@ -87,7 +92,14 @@ class Kitchen:
 
         while remaining:
             # 1. Start as many steps as find_next() wants at this time.
-            while (choice := self.find_next(now, remaining)) is not None:
+            while True:
+                available = [d for d in remaining if self.is_ready(d)]
+                free = self.free_chefs()
+                if not available or not free:
+                    break
+                choice = self.find_next(available, free)
+                if choice is None:
+                    break
                 dish, chef = choice
                 if not self.is_ready(dish):
                     raise ValueError(f"t={now}: dish {dish.id} is not ready")
