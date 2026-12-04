@@ -1,0 +1,52 @@
+{
+    "targets": {
+        "run_main_py": {
+            "label": "Main (main.py)",
+            "command": "python src/main.py"
+        },
+        "test_test_puzzle_py": {
+            "label": "Test (test_puzzle.py)",
+            "command": "python src/test_puzzle.py"
+        },
+        "test_test_solver_py": {
+            "label": "Test (test_solver.py)",
+            "command": "python src/test_solver.py"
+        },
+        "format": {
+            "label": "Format",
+            "command": "/home/coderpad/.local/bin/black src/"
+        },
+        "dbg_run_main_py": {
+            "label": "ipdb Main (main.py)",
+            "command": "/home/coderpad/.local/bin/ipdb3 src/main.py"
+        },
+        "dbg_test_test_puzzle_py": {
+            "label": "ipdb Test (test_puzzle.py)",
+            "command": "/home/coderpad/.local/bin/ipdb3 src/test_puzzle.py"
+        },
+        "dbg_test_test_solver_py": {
+            "label": "ipdb Test (test_solver.py)",
+            "command": "/home/coderpad/.local/bin/ipdb3 src/test_solver.py"
+        },
+        "run_src2_main": {
+            "label": "Kitchen: Benchmark (src2/main.py)",
+            "command": "python src2/main.py"
+        },
+        "run_src2_simulator": {
+            "label": "Kitchen: Simulator trace (src2/simulator.py)",
+            "command": "python src2/simulator.py"
+        },
+        "test_src2_kitchen": {
+            "label": "Kitchen: Test benchmarks (test_kitchen.py)",
+            "command": "python src2/test_kitchen.py"
+        },
+        "test_src2_simulator": {
+            "label": "Kitchen: Test simulator (test_simulator.py)",
+            "command": "python src2/test_simulator.py"
+        },
+        "test_src2_order": {
+            "label": "Kitchen: Test order (test_order.py)",
+            "command": "python src2/test_order.py"
+        }
+    }
+}

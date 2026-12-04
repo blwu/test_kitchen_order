@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# local only
+solutions/
+src/
+data/up_to_six_letters.txt
+README_wordle.md
+Notes.md
+requirements.txt
